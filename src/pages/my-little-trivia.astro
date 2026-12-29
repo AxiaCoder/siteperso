@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+
+const h2 = 'text-terminal-amber text-base font-semibold mt-10 mb-2';
+const link = 'text-terminal-cyan hover:text-terminal-amber transition-colors hover:underline break-words';
+const p = 'text-terminal-text text-sm mb-3';
+---
+
+<Layout
+  title="My Little Trivia: a quiz played live, together — Benoît Guelin"
+  description="A real-time multiplayer quiz to play with friends, in French and English. Open beta."
+  lang="en"
+>
+  <main class="py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <a href="/" class="inline-block mb-8 text-sm text-terminal-text-dim hover:text-terminal-amber transition-colors">
+        <span class="text-terminal-green">$</span> cd ~/portfolio
+      </a>
+
+      <div class="mb-6 text-terminal-text text-sm">
+        <span class="text-terminal-green">$</span> <span class="text-terminal-amber">cat</span> <span class="text-terminal-cyan">./my-little-trivia.md</span>
+      </div>
+
+      <article class="border border-terminal-green/30 p-6 bg-terminal-bg-light">
+        <h1 class="text-terminal-amber-bright text-xl font-semibold mb-6">My Little Trivia: a quiz played live, together</h1>
+
+        <p class={p}>
+          A real-time multiplayer quiz: create a game, share the code, and your friends can join without an account. Open beta, in French and English: <a href="https://www.mylittletrivia.com/" target="_blank" rel="noopener noreferrer" class={link}>https://www.mylittletrivia.com/ <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
+
+        <p class={p}>
+          Most of the code is written by Claude Code, under my direction: <a href="/ai-ecosystem#who-does-what" class={link}>how we split the work</a>.
+        </p>
+
+        <section>
+          <h2 class={h2}>Two ways to play</h2>
+          <p class={p}>
+            In <strong class="text-terminal-amber-bright font-semibold">Classic</strong>, everyone answers the same questions, and the faster you answer correctly, the more you score. In <strong class="text-terminal-amber-bright font-semibold">Draft</strong>, for two to seven players, you ban and pick themes before playing. An opponent's theme is worth more than your own, but a wrong answer costs more too.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>The server runs the game</h2>
+          <p class={p}>
+            The server keeps the clock and the score. Browsers receive each question without its answer, so a player cannot find it by inspecting the page. A player who loses the connection can come back to the game, and a game that everyone has left closes on its own.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>One game, several languages</h2>
+          <p class={p}>
+            Players with an account each see the questions in their own language, even within the same game. The server only picks questions that are translated into every language around the table.
+          </p>
+          <p class={p}>
+            Notable choice: translations live in their own tables, so a new language needs no change to the database structure.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>Tested like a game, shipped on a decision</h2>
+          <p class={p}>
+            Every pull request runs the server tests, the interface tests and end-to-end games in a real browser, including guest players and phone screens. Merging the "Release PR" publishes the version. I then launch the deployment myself, and it is refused if the tests are not green.
+          </p>
+        </section>
+
+        <section>
+          <h2 class={h2}>Stack</h2>
+          <p class={p}>
+            AdonisJS 6, TypeScript, PostgreSQL, React 19 with Inertia, Socket.io, Tailwind, Docker.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</Layout>
