@@ -24,11 +24,13 @@ const projects = [
     note: 'Settings and delegation rules are judged on measurements, not assumptions: native OpenTelemetry feeds Grafana dashboards.',
     stack: ['Tauri', 'Claude Code', 'OpenTelemetry', 'Grafana'],
     status: 'active',
-    link: '/ai-ecosystem',
-    internal: true,
+    link: null,
+    caseStudy: '/ai-ecosystem',
     badge: 'public repos',
   },
 ];
+
+const linkClass = 'text-terminal-cyan hover:text-terminal-amber transition-colors underline underline-offset-4';
 ---
 
 <section id="projects" class="py-24">
@@ -44,27 +46,20 @@ const projects = [
           <div class="block p-4">
             <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
               <div class="flex items-center gap-2">
-                <span class={project.link ? 'text-terminal-green' : 'text-terminal-text-dim'}>
-                  {project.link ? 'drwxr-xr-x' : 'drwx------'}
+                <span class={project.link || project.badge ? 'text-terminal-green' : 'text-terminal-text-dim'}>
+                  {project.link || project.badge ? 'drwxr-xr-x' : 'drwx------'}
                 </span>
-                {project.internal ? (
-                  <a
-                    href={project.link}
-                    class="text-terminal-cyan hover:text-terminal-amber transition-colors hover:underline"
-                  >
-                    {project.name}/
-                  </a>
-                ) : project.link ? (
+                {project.link ? (
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-terminal-cyan hover:text-terminal-amber transition-colors hover:underline"
+                    class={linkClass}
                   >
                     {project.name}/ <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
-                  <span class="text-terminal-cyan">{project.name}/</span>
+                  <span class="text-terminal-text">{project.name}/</span>
                 )}
               </div>
               <div class="flex items-center gap-2">
@@ -107,12 +102,13 @@ const projects = [
             </div>
 
             {project.caseStudy && (
-              <p class="mt-3 pl-4 text-sm">
+              <p class="sm:mt-3 pl-4 text-sm">
                 <a
                   href={project.caseStudy}
-                  class="text-terminal-cyan hover:text-terminal-amber transition-colors hover:underline"
+                  aria-label={`Case study: ${project.name}`}
+                  class={`${linkClass} inline-flex items-center min-h-11 sm:min-h-0`}
                 >
-                  Case study <span aria-hidden="true">→</span>
+                  <span>Case study <span aria-hidden="true">→</span></span>
                 </a>
               </p>
             )}
