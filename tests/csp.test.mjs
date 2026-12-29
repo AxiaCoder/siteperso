@@ -32,6 +32,10 @@ test('the build produces pages and stylesheets to check', () => {
   assert.ok(pages.length > 0 && stylesheets.length > 0);
 });
 
+test('the site ships its own 404 page', () => {
+  assert.ok(pages.includes('404.html'), 'no 404.html in dist/');
+});
+
 for (const page of pages) {
   test(`${page} contains nothing the policy blocks`, () => {
     const html = read(page);
