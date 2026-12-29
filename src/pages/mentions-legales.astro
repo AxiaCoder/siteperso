@@ -54,11 +54,9 @@ const rows = [
     </div>
   </main>
   <Footer />
-  <script is:inline>
-    (function () {
-      var parts = ['59', '22', '39', '30', '06'];
-      var target = document.getElementById('phone');
-      if (target) target.textContent = parts.reverse().join(' ');
-    })();
+  <script>
+    const parts = ['59', '22', '39', '30', '06'];
+    const target = document.getElementById('phone');
+    if (target) target.textContent = parts.reverse().join(' ');
   </script>
 </Layout>
