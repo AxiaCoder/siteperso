@@ -31,6 +31,13 @@ const code = 'text-terminal-amber';
           I use Claude Code every day as a solo developer. After a few months I stopped treating it as a tool to install and started treating it as a system to build: a dedicated workstation, a configuration that frames what it does, measurements to know whether it works, and a knowledge base that gives it the context the code does not contain.
         </p>
 
+        <section id="who-does-what">
+          <h2 class={h2}>Who does what</h2>
+          <p class={p}>
+            I decide what gets built and what counts as done: every piece of work starts from a ticket with testable criteria. Claude Code then runs most of the way on its own: code, tests, review, pull request. It stops at two points, and both are mine: I approve every pull request before it is merged, and I decide when a version is released.
+          </p>
+        </section>
+
         <section>
           <h2 class={h2}>The workstation: Cloître</h2>
           <p class={meta}>
@@ -40,10 +47,10 @@ const code = 'text-terminal-amber';
             A terminal that does one thing: launch Claude Code, organised around the way I work. One project = one folder, several tabs per project, each tab starts in the right place without a <code class={code}>cd</code> and resumes its session when reopened. No shell to pick, no path to retype.
           </p>
           <p class={p}>
-            Notable choice: Tauri rather than Electron, for memory. Permissions are a closed list: the interface can only launch <code class={code}>claude</code>, in a registered project folder.
+            Notable choice: Tauri rather than Electron, for memory. Permissions are a closed list: a tab can only run <code class={code}>claude</code>, in a registered project folder.
           </p>
           <p class={p}>
-            Status: under active development, and I already use it daily. Every annoyance I hit becomes an issue, and the roadmap is public on GitHub.
+            Status: under active development, with an installer for Windows; macOS is next. I already use it daily. Every annoyance I hit becomes an issue, and the roadmap is public on GitHub.
           </p>
         </section>
 
