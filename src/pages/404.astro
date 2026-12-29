@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Page not found — Benoît Guelin" description="This page does not exist." lang="en">
+  <main class="py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <a href="/" class="inline-block mb-8 text-sm text-terminal-text-dim hover:text-terminal-amber transition-colors">
+        <span class="text-terminal-green">$</span> cd ~/portfolio
+      </a>
+
+      <div class="mb-6 text-terminal-text text-sm">
+        <div>
+          <span class="text-terminal-green">$</span> <span class="text-terminal-amber">cat</span> <span class="text-terminal-cyan">./this-page</span>
+        </div>
+        <div>cat: ./this-page: No such file or directory</div>
+      </div>
+
+      <article class="border border-terminal-green/30 p-6 bg-terminal-bg-light">
+        <h1 class="text-terminal-amber-bright text-xl font-semibold mb-6">404: page not found</h1>
+        <p class="text-terminal-text text-sm mb-3">The link is wrong, or the page has moved.</p>
+        <a href="/" class="text-terminal-cyan hover:text-terminal-amber transition-colors hover:underline text-sm">Back to the home page</a>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</Layout>
